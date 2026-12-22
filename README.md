@@ -207,7 +207,7 @@ agent 侧工具 `reasoning_presets` 的参数：`action`（`list` / `audit` / `c
 - **自动补齐**：把真实 profile 剥空档位后走一遍启动流程 → 补齐 11 处、生成 `.bak` 与日志，补齐结果用 `dsh-llm-pi-ai` 的 `Config` 校验通过；再启动一次返回 `clean` 且文件字节不变（幂等）
 - **`check`**：当前 profile → `✓ 配置干净` exit 0；剥空后 → `✗ 有 11 处需要处理` exit 1
 - **滑条**：用假 `window.__ModuleLoader__` + 假 React + 最小假 DOM 在 Node 里装配，验证了注册、fail-open、加高折行、拖动途中不提交 / 松手提交一次 / 落点相同不提交、能量层点亮、卸载后样式与 DOM 全还原
-- 全仓 **42 项断言**（`node test/*.test.mjs`）
+- 全仓 **43 项断言**（`node test/*.test.mjs`）
 
 ### FAQ
 
@@ -246,7 +246,7 @@ lib/render.mjs    文本与 markdown 渲染
 lib/index.mjs     插件入口（reasoning_presets 工具 + 启动自动补齐）
 lib/client.js     客户端半边：菜单「推理等级」那一行变成可拖动滑条
 bin/cli.mjs       命令行（root / list / audit / check / fix / init）
-test/             node:test 用例（42 项）
+test/             node:test 用例（43 项）
 docs/PLUMBING.md  机制详解：reasoningEfforts 语义、目录继承、compat 白名单、各家 wire 差异
 docs/MATRIX.md    供应商档位矩阵
 ```
@@ -401,7 +401,7 @@ The bundled catalog covers 41 provider routes and 1495 models; 1222 of them decl
 | `high` | **553** | 1751 chars | 388 chars |
 | `max` | **449** | 1514 chars | 513 chars |
 
-(Zhipu GLM-5.3, same question.) Also verified: DeepSeek `deepseek-chat` honours `reasoning_effort`; Claude requests carry `thinking:{type:"enabled", budget_tokens: 2048 | 16384}` (transport-level check only — the relay had no balance); auto-repair and `check` behave as documented on a real profile; 42 assertions pass.
+(Zhipu GLM-5.3, same question.) Also verified: DeepSeek `deepseek-chat` honours `reasoning_effort`; Claude requests carry `thinking:{type:"enabled", budget_tokens: 2048 | 16384}` (transport-level check only — the relay had no balance); auto-repair and `check` behave as documented on a real profile; 43 assertions pass.
 
 ### FAQ
 
